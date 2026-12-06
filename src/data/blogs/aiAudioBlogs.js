@@ -82,7 +82,7 @@ Neural models trained on Western datasets frequently stumble on Indian names, lo
 - Instead of \`₹2,499\`, spell out \`Twenty-four ninety-nine rupees\`.
 - Instead of \`D2C\`, write \`D-to-C\`.
 
-Learn more about my complete audio production workflow on the [AI Voiceover Service Page](/services/ai-voiceover).
+Explore my full voice synthesis setup on the [AI Voiceover Service Page](/services/ai-voiceover).
 `
   },
   {

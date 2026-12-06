@@ -63,75 +63,54 @@ export const SeoHead = ({
       : `${cleanBaseUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`
     : defaultImage;
 
-  // Professional Title Formatting: Strict 60 char threshold so with &amp; it stays <= 65 chars
+  // Helper to measure rendered HTML length where entities expand ('&' -> '&amp;', '\'' -> '&#x27;', '"' -> '&quot;')
+  const htmlLen = (str) =>
+    str.replace(/&/g, '&amp;').replace(/'/g, '&#x27;').replace(/"/g, '&quot;').length;
+
+  // Professional Title Formatting: concise, unique, and <= 58 rendered chars
   let displayTitle = (title || `${SITE_CONFIG.name} | ${SITE_CONFIG.title}`).trim();
-  if (!displayTitle.includes('Mayank Aggarwal') && displayTitle.length + 18 <= 58) {
+  if (!displayTitle.includes('Mayank Aggarwal') && htmlLen(`${displayTitle} | Mayank Aggarwal`) <= 58) {
     displayTitle = `${displayTitle} | Mayank Aggarwal`;
   }
-  if (displayTitle.length > 60) {
-    // Graceful word boundary cut instead of mid-character truncation
-    displayTitle = displayTitle.slice(0, 58).replace(/\s+\S*$/, '').trim();
+  if (htmlLen(displayTitle) > 58) {
+    let trimmed = displayTitle;
+    while (htmlLen(trimmed) > 58 && trimmed.includes(' ')) {
+      trimmed = trimmed.replace(/\s+\S*$/, '').trim();
+    }
+    displayTitle = trimmed;
   }
 
-  // Professional Meta Description: Clean, complete sentences within 155 chars
+  // Professional Meta Description: clean, complete summary <= 155 rendered chars
   let metaDesc = (
     description ||
-    'Mayank Aggarwal is a Digital Marketing & AI Specialist providing high-converting Meta Ads, generative AI video commercials, and full-funnel creative growth.'
+    'Mayank Aggarwal is a Digital Marketing & AI Specialist delivering Meta Ads, generative AI video ads, and retention funnels from Delhi.'
   ).trim();
-  if (metaDesc.length > 155) {
-    metaDesc = metaDesc.slice(0, 150).replace(/\s+(and|or|with|in|the|by|for|to|\S*)$/i, '').trim();
-    if (!metaDesc.endsWith('.')) {
-      metaDesc += '.';
+  if (htmlLen(metaDesc) > 155) {
+    let trimmed = metaDesc;
+    while (htmlLen(trimmed + '.') > 155 && trimmed.includes(' ')) {
+      trimmed = trimmed.replace(/\s+\S*$/, '').trim();
     }
-  }
-
-  // Keywords formatting (Core SEO & Search Console Intent)
-  const defaultKeywords = [
-    'Mayank Aggarwal',
-    'Performance Marketing',
-    'Meta Ads Expert',
-    'Generative AI Video',
-    'AI Video Commercials',
-    'Facebook Ads Specialist',
-    'Instagram Ads Consultant',
-    'Runway Gen-3 Alpha',
-    'Kling AI Video',
-    'Klikwise',
-    'ROAS Calculator',
-    'Digital Marketing Specialist Delhi',
-  ];
-
-  let displayKeywords = '';
-  if (Array.isArray(keywords) && keywords.length > 0) {
-    displayKeywords = [...new Set([...keywords, ...defaultKeywords.slice(0, 4)])].join(', ');
-  } else if (typeof keywords === 'string' && keywords.trim()) {
-    displayKeywords = keywords.trim();
-  } else {
-    displayKeywords = defaultKeywords.join(', ');
+    trimmed = trimmed.replace(/\s+(and|or|with|in|the|by|for|to|of|a|an)$/i, '').trim();
+    metaDesc = trimmed.endsWith('.') ? trimmed : `${trimmed}.`;
   }
 
   const robotsDirective = noindex
     ? 'noindex, nofollow'
     : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
+  const shouldEmitCanonical = !noindex || Boolean(canonicalPath || canonical);
+
   return (
     <Helmet>
       {/* Primary HTML Meta Tags */}
       <title>{displayTitle}</title>
       <meta name="description" content={metaDesc} />
-      <meta name="keywords" content={displayKeywords} />
       <meta name="robots" content={robotsDirective} />
       <meta name="googlebot" content={robotsDirective} />
       <meta name="bingbot" content={robotsDirective} />
-      <link rel="canonical" href={canonicalUrl} />
+      {shouldEmitCanonical && <link rel="canonical" href={canonicalUrl} />}
       <meta name="theme-color" content="#FFFDF9" />
       <meta name="author" content={author || SITE_CONFIG.name} />
-
-      {/* AI Overview, Search Console & GEO Signals */}
-      <meta name="ai-content-declarations" content="original-human-authored" />
-      <meta name="revisit-after" content="2 days" />
-      <meta name="distribution" content="global" />
-      <meta name="rating" content="general" />
       <meta name="language" content="English" />
 
       {/* Search Engine Verification Meta Tags */}

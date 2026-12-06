@@ -17,7 +17,6 @@ import { PageTransition } from './components/PageTransition';
 // Lazy-load non-critical interactive modals & chat assistant to keep initial JS bundle ultra-lean
 const LazyAiChatAssistant = lazy(() => import('./components/AiChatAssistant').then((m) => ({ default: m.AiChatAssistant })));
 const LazySearchModal = lazy(() => import('./components/SearchModal').then((m) => ({ default: m.SearchModal })));
-const LazyScrollLeadModal = lazy(() => import('./components/ScrollLeadModal').then((m) => ({ default: m.ScrollLeadModal })));
 
 // Statically load Home for instant client hydration on the homepage
 import { Home } from './pages/Home';
@@ -243,13 +242,6 @@ export const AppLayout = ({ pagesOverride }) => {
       {isSearchOpen && (
         <Suspense fallback={null}>
           <LazySearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
-        </Suspense>
-      )}
-
-      {/* 30% Scroll Contextual Lead Modal - Deferred post-hydration */}
-      {!isAdmin && isDeferredMounted && (
-        <Suspense fallback={null}>
-          <LazyScrollLeadModal />
         </Suspense>
       )}
 

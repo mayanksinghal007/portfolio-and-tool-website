@@ -40,16 +40,8 @@ export const About = () => {
   return (
     <>
       <SeoHead
-        title="About Mayank Aggarwal | Performance Marketing & AI Creative"
-        description="Learn about Mayank Aggarwal — Performance Marketing and Generative AI Creative Specialist collaborating with ambitious brands in the US, UK, and worldwide."
-        keywords={[
-          'About Mayank Aggarwal',
-          'Digital Marketing Specialist Delhi',
-          'Performance Marketer Profile',
-          'Generative AI Video Creator',
-          'Klikwise Founder',
-          'Meta Ads Expert India'
-        ]}
+        title="About Mayank Aggarwal | Performance Marketer, Delhi"
+        description="Learn about Mayank Aggarwal — Performance Marketing and Generative AI Creative Specialist collaborating with ambitious brands worldwide."
         canonicalPath="/about"
         ogImage="/images/mayank-aggarwal-og.jpg"
         jsonLd={aboutSchemas}

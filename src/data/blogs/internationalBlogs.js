@@ -319,7 +319,7 @@ To capture overseas buyers actively diversifying their investment portfolios int
 | **India & South Asia** | Mumbai, Delhi, Bengaluru | 10-Year Golden Visa eligibility, luxury lifestyle, flight proximity | English / Hindi |
 | **CIS & Eastern Europe** | Almaty, Tashkent, Baku, Belgrade | High-end luxury residences, international schooling, ease of transfer | Russian / English |
 
-For developers and master brokerages seeking to scale international sales pipelines with dedicated campaign management, learn more about our [Meta Ads Scaling Retainers](/services/performance-marketing) or review previous campaigns in our [Work Portfolio](/portfolio).
+For developers and master brokerages seeking to scale international sales pipelines with dedicated campaign management, review our [Meta Ads Scaling Retainers](/services/performance-marketing) or explore previous campaigns in our [Work Portfolio](/portfolio).
 `
   },
   {
@@ -844,7 +844,7 @@ Import the rendered clips into your editing software. Marketplace shoppers scrol
 
 Whether you are selling apparel, consumer electronics, or beauty products across international marketplaces or running targeted paid social ads, visual quality dictates conversion rate.
 
-Learn more about our [AI Video & Filmmaking Services](/services/ai-video-creation), explore our [Marketing Tools](/tools/ai-video-prompt-generator), or get in touch for custom production batches via our [Contact Page](/contact).
+Explore our [AI Video & Filmmaking Services](/services/ai-video-creation), try our [AI Video Prompt Generator](/tools/ai-video-prompt-generator), or request custom production batches via our [Contact Page](/contact).
 `
   },
   {

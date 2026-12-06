@@ -71,84 +71,77 @@ export const CinematicHero = () => {
         },
       });
 
-      // 0.0s Eyebrow line slides & fades in with letter-spacing tightening
+      // 0.0s Eyebrow line subtle slide (always visible above fold for instant LCP & Google rendering)
       tl.fromTo(
         '.hero-eyebrow-track',
-        { opacity: 0, y: -16, letterSpacing: '0.22em' },
-        { opacity: 1, y: 0, letterSpacing: '0.14em', duration: 0.9, ease: 'power2.out' },
+        { opacity: 0.92, y: -8 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
         0.0
       );
 
-      // 0.3s Headline Line 1 "HOOK." - Slams up with slight overshoot
+      // 0.05s Headline Lines (remain visible at opacity: 1 so LCP & Googlebot never see hidden H1)
       tl.fromTo(
         '.headline-line-hook',
-        { y: '115%', opacity: 0 },
-        { y: '0%', opacity: 1, duration: 0.95, ease: 'back.out(1.3)' },
+        { y: '18%' },
+        { y: '0%', duration: 0.55, ease: 'power3.out' },
+        0.05
+      );
+
+      tl.fromTo(
+        '.headline-line-convert',
+        { x: -12 },
+        { x: 0, duration: 0.6, ease: 'power3.out' },
+        0.15
+      );
+
+      tl.fromTo(
+        '.headline-line-retain',
+        { scale: 0.98 },
+        { scale: 1, duration: 0.6, ease: 'power2.out' },
+        0.25
+      );
+
+      // Sub-headline & CTAs visible immediately with crisp subtle motion
+      tl.fromTo(
+        '.hero-subheadline',
+        { opacity: 0.9, y: 10 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
+        0.2
+      );
+
+      tl.fromTo(
+        '.hero-services-strip',
+        { opacity: 0.9, y: 8 },
+        { opacity: 1, y: 0, duration: 0.5 },
+        0.25
+      );
+
+      tl.fromTo(
+        '.hero-cta-wrap',
+        { opacity: 0.95, y: 10 },
+        { opacity: 1, y: 0, duration: 0.5 },
         0.3
       );
 
-      // 0.65s Headline Line 2 "CONVERT." - Smooth left-to-right wipe
-      tl.fromTo(
-        '.headline-line-convert',
-        { clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)', opacity: 0, x: -24 },
-        { clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)', opacity: 1, x: 0, duration: 1.05, ease: 'power3.out' },
-        0.65
-      );
-
-      // 1.05s Headline Line 3 "RETAIN." - Soft blur-to-sharp fade in accent orange
-      tl.fromTo(
-        '.headline-line-retain',
-        { filter: 'blur(16px)', opacity: 0, scale: 0.96 },
-        { filter: 'blur(0px)', opacity: 1, scale: 1, duration: 1.1, ease: 'power2.out' },
-        1.05
-      );
-
-      // 1.4s Sub-headline (2 lines max, warm cream)
-      tl.fromTo(
-        '.hero-subheadline',
-        { opacity: 0, y: 22 },
-        { opacity: 1, y: 0, duration: 0.85, ease: 'power2.out' },
-        1.4
-      );
-
-      // 1.8s Service keywords strip
-      tl.fromTo(
-        '.hero-services-strip',
-        { opacity: 0, y: 14 },
-        { opacity: 1, y: 0, duration: 0.75 },
-        1.8
-      );
-
-      // 2.2s Two primary call-to-actions
-      tl.fromTo(
-        '.hero-cta-wrap',
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.75 },
-        2.2
-      );
-
-      // 2.5s Small profile / credibility block bottom-left
       tl.fromTo(
         '.hero-profile-dock',
-        { opacity: 0, x: -20 },
-        { opacity: 1, x: 0, duration: 0.8 },
-        2.5
+        { opacity: 0.9, x: -10 },
+        { opacity: 1, x: 0, duration: 0.5 },
+        0.35
       );
 
-      // 2.8s Clean stats row
       tl.fromTo(
         '.hero-stats-row',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.85 },
-        2.8
+        { opacity: 0.9, y: 10 },
+        { opacity: 1, y: 0, duration: 0.5 },
+        0.4
       );
 
-      // Scroll cue
       tl.fromTo(
         '.hero-scroll-cue',
-        { opacity: 0 },
-        { opacity: 1, duration: 0.8 },
-        3.0
+        { opacity: 0.6 },
+        { opacity: 1, duration: 0.5 },
+        0.45
       );
 
       // Subtle count-up on response time only (0 to 12)
@@ -178,6 +171,8 @@ export const CinematicHero = () => {
         <video
           ref={videoRef}
           className="hero-bg-video"
+          title="Mayank Aggarwal — Performance Marketing and AI Video Creative Showreel"
+          aria-label="Ambient AI video production and marketing creative showreel"
           autoPlay
           loop
           muted

@@ -4,24 +4,28 @@ import { AdsSection } from '../components/AdsSection';
 import { CtaBanner } from '../components/CtaBanner';
 import { SeoHead } from '../components/SeoHead';
 import { Breadcrumbs } from '../components/Breadcrumbs';
-import { getBreadcrumbSchema } from '../utils/seoSchemas';
+import { getBreadcrumbSchema, getVideoObjectSchema } from '../utils/seoSchemas';
 
 export const AdsPage = () => {
+  const adsSchemas = [
+    getBreadcrumbSchema([{ name: 'Ads Showcase', path: '/ads' }]),
+    getVideoObjectSchema({
+      name: 'AI Video Ads & Direct-Response Showreel | Mayank Aggarwal',
+      description: 'Curated Meta Ads, Instagram Reels hooks, and generative AI video commercials produced for performance scaling.',
+      thumbnailUrl: '/videos/hero-poster.webp',
+      contentUrl: '/videos/hero-loop.mp4',
+      uploadDate: '2026-10-01',
+      duration: 'PT15S',
+    }),
+  ].filter(Boolean);
+
   return (
     <>
       <SeoHead
         title="Meta Ads & Creative Gallery | Mayank Aggarwal"
         description="Curated gallery of high-converting Meta Ads, Instagram carousels, and AI video commercials designed by Mayank Aggarwal."
-        keywords={[
-          'Meta Ad Creatives',
-          'Instagram Carousel Ads',
-          'AI Video Commercials',
-          'Facebook Ad Gallery',
-          'Direct Response Video Ads',
-          'Mayank Aggarwal Ads'
-        ]}
         canonicalPath="/ads"
-        jsonLd={[getBreadcrumbSchema([{ name: 'Ads Showcase', path: '/ads' }])]}
+        jsonLd={adsSchemas}
       />
 
       {/* ADS HERO HEADER */}

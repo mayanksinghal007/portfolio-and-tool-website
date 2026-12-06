@@ -346,6 +346,42 @@ export const getCollectionPageSchema = (siteUrl = getBaseSiteUrl()) => ({
 });
 
 /**
+ * 9. VideoObject Schema (Google Video SEO compliance)
+ */
+export const getVideoObjectSchema = (
+  {
+    name,
+    description,
+    thumbnailUrl,
+    contentUrl,
+    embedUrl,
+    uploadDate = '2026-10-01',
+    duration = 'PT30S',
+  } = {},
+  siteUrl = getBaseSiteUrl()
+) => {
+  if (!name || (!contentUrl && !embedUrl)) return null;
+  const resolveUrl = (url) =>
+    !url ? undefined : url.startsWith('http') ? url : `${siteUrl}${url.startsWith('/') ? '' : '/'}${url}`;
+
+  return {
+    '@type': 'VideoObject',
+    name,
+    description: description || name,
+    thumbnailUrl: [resolveUrl(thumbnailUrl || '/videos/hero-poster.webp')],
+    uploadDate,
+    duration,
+    ...(contentUrl ? { contentUrl: resolveUrl(contentUrl) } : {}),
+    ...(embedUrl ? { embedUrl: resolveUrl(embedUrl) } : {}),
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
+      name: COMPANIES.KLIKWISE,
+    },
+  };
+};
+
+/**
  * Helper to build standard @graph wrapper containing all valid schema objects
  */
 export const buildSchemaGraph = (schemas = []) => {

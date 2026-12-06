@@ -109,16 +109,8 @@ export const PressHub = () => {
   return (
     <div className="editorial-tool-page">
       <SeoHead
-        title="Press & Digital Footprint Hub | Mayank Aggarwal"
-        description="Official press kit, media credentials, verified backlink network, and 20 authoritative digital profiles for Mayank Aggarwal. Brand assets and citations."
-        keywords={[
-          'Mayank Aggarwal Press',
-          'Mayank Aggarwal Digital Footprint',
-          'Klikwise Press Kit',
-          'Digital Marketing Citations',
-          'Mayank Aggarwal Backlinks',
-          'Media Inquiries Mayank Aggarwal'
-        ]}
+        title="Press & Official Profiles | Mayank Aggarwal"
+        description="Official press kit, media credentials, and verified social profiles for Mayank Aggarwal, Performance Marketer and AI Specialist."
         canonicalPath="/press"
         ogType="website"
         jsonLd={personSchema}
@@ -127,16 +119,16 @@ export const PressHub = () => {
       {/* Hero Header */}
       <section className="page-hero-pad">
         <div className="container">
-          <Breadcrumbs items={[{ name: 'Press & Authority Hub', path: '/press' }]} />
+          <Breadcrumbs items={[{ name: 'Press & Profiles', path: '/press' }]} />
           <div style={{ maxWidth: '840px' }}>
             <span className="editorial-eyebrow">
-              Verified Entity & Media Network
+              Media Kit &amp; Brand Profiles
             </span>
             <h1 className="hero-h1 display-hero" style={{ marginTop: '16px' }}>
-              PRESS & DIGITAL <span className="brand-span">AUTHORITY HUB.</span>
+              PRESS &amp; OFFICIAL <span className="brand-span">PROFILES.</span>
             </h1>
             <p className="hero-lead" style={{ maxWidth: '760px' }}>
-              Official media credentials, high-authority web citations, and 20 verified digital footprints establishing the Google Knowledge Graph presence of Mayank Aggarwal.
+              Official press credentials, biography, and social publisher profiles for Mayank Aggarwal across LinkedIn, GitHub, Instagram, Substack, and partner platforms.
             </p>
           </div>
         </div>
@@ -224,18 +216,18 @@ export const PressHub = () => {
             </div>
           </div>
 
-          {/* 20 Verified Backlink & Authority Profiles Grid */}
+          {/* Official Brand & Publisher Profiles Grid */}
           <div style={{ marginBottom: '48px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '28px', flexWrap: 'wrap', gap: '16px' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <Link2 size={24} color="var(--brand)" />
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', color: 'var(--charcoal)', margin: 0 }}>
-                    20 Verified Digital Footprints & Authority Profiles
+                    {BACKLINK_PROFILES.length} Official Digital &amp; Publisher Profiles
                   </h2>
                 </div>
                 <p style={{ color: 'var(--mutedtext)', fontSize: '0.92rem', marginTop: '6px', margin: 0 }}>
-                  Authoritative hubs linked via Schema.org sameAs properties to establish entity consensus.
+                  Official profiles and publication channels maintained directly by Mayank Aggarwal.
                 </p>
               </div>
 
@@ -251,7 +243,7 @@ export const PressHub = () => {
                   fontFamily: 'var(--font-mono)'
                 }}
               >
-                Network Authority: DA 92+ Avg
+                Verified Author Channels
               </span>
             </div>
 

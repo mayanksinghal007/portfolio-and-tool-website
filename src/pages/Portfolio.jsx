@@ -21,7 +21,7 @@ const CATEGORIES = [
   'Email Marketing & Retention',
 ];
 
-import { getBreadcrumbSchema } from '../utils/seoSchemas';
+import { getBreadcrumbSchema, getVideoObjectSchema } from '../utils/seoSchemas';
 
 export const Portfolio = () => {
   const { portfolio } = useSite();
@@ -43,21 +43,21 @@ export const Portfolio = () => {
 
   const portfolioSchemas = [
     getBreadcrumbSchema([{ name: 'Portfolio', path: '/portfolio' }]),
-  ];
+    getVideoObjectSchema({
+      name: 'AI Video Production & Performance Ad Portfolio | Mayank Aggarwal',
+      description: 'Concept Meta Ads campaigns, Runway Gen-3 commercials, and short-form video strategy case studies.',
+      thumbnailUrl: '/videos/hero-poster.webp',
+      contentUrl: '/videos/hero-loop.mp4',
+      uploadDate: '2026-10-01',
+      duration: 'PT15S',
+    }),
+  ].filter(Boolean);
 
   return (
     <>
       <SeoHead
         title="Portfolio & Case Studies | Mayank Aggarwal"
         description="Explore concept campaigns, AI video showreels, Meta ad funnels, and creative strategy projects by Mayank Aggarwal."
-        keywords={[
-          'Digital Marketing Portfolio',
-          'Meta Ads Case Studies',
-          'AI Video Commercials Portfolio',
-          'Runway Gen-3 Showreel',
-          'Instagram Reel Hooks Case Study',
-          'Mayank Aggarwal Work'
-        ]}
         canonicalPath="/portfolio"
         jsonLd={portfolioSchemas}
       />

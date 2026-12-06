@@ -68,17 +68,8 @@ export const Services = () => {
   return (
     <>
       <SeoHead
-        title="Performance Marketing & AI Creative Services | Mayank Aggarwal"
-        description="Explore full-stack performance marketing, Meta Ads scaling, generative AI video commercials, and lifecycle email marketing for high-growth global brands."
-        keywords={[
-          'Performance Marketing Services',
-          'Meta Ads Agency',
-          'Generative AI Video Production',
-          'Direct Response UGC Ads',
-          'Instagram Ads Management',
-          'Email Retention Marketing',
-          'Ecommerce Growth Services'
-        ]}
+        title="Marketing & AI Creative Services | Mayank Aggarwal"
+        description="Full-stack performance marketing, Meta Ads scaling, generative AI video commercials, and lifecycle email marketing for growing brands."
         canonicalPath="/services"
         jsonLd={servicesSchemas}
       />

@@ -43,14 +43,14 @@ htmlFiles.forEach((filePath) => {
   const relPath = path.relative(distDir, filePath);
   const content = fs.readFileSync(filePath, 'utf8');
 
-  // Skip admin from public SEO checks
-  if (relPath.includes('admin')) {
+  // Skip admin and 404 from public canonical SEO checks (verify noindex instead)
+  if (relPath.includes('admin') || relPath === '404.html') {
     const hasNoIndex = /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(content);
     if (hasNoIndex) {
-      console.log(`✓ [PRIVATE ROUTE] ${relPath}: Correctly protected with noindex`);
+      console.log(`✓ [NOINDEX ROUTE] ${relPath}: Correctly protected with noindex`);
       passedChecks++;
     } else {
-      console.error(`✗ [ERROR] ${relPath}: Admin route is missing noindex meta tag!`);
+      console.error(`✗ [ERROR] ${relPath}: Private/404 route is missing noindex meta tag!`);
       errorsCount++;
     }
     return;

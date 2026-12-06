@@ -100,8 +100,8 @@ export const CITY_DATA = {
     region: "international",
     name: "New York",
     fullName: "New York City (NYC), United States",
-    seoTitle: "Meta Ads & Performance Marketing Specialist in New York, US",
-    metaDescription: "Performance Meta Ads management, Advantage+ scaling, and AI video commercials for DTC brands, fintech, and startups across New York City and Manhattan.",
+    seoTitle: "Meta Ads & Growth Specialist in New York, US",
+    metaDescription: "Performance Meta Ads management, Advantage+ scaling, and AI video commercials for DTC brands and startups across New York City.",
     canonicalUrl: "https://mayankaggarwal-one.vercel.app/locations/new-york",
     h1: "Performance Marketing & Meta Ads Specialist in New York",
     subhead: "Driving profitable customer acquisition for New York's fastest-growing DTC brands, luxury consumer labels, and SaaS startups with disciplined unit economics.",
@@ -116,7 +116,7 @@ export const CITY_DATA = {
     region: "international",
     name: "London",
     fullName: "London & Greater London, United Kingdom",
-    seoTitle: "Performance Marketing & Meta Ads Specialist in London, UK",
+    seoTitle: "Performance & Meta Ads Specialist in London, UK",
     metaDescription: "Meta Ads, Google Ads growth marketing, and AI commercial video production for UK e-commerce brands and London tech scale-ups. High ROAS scaling.",
     canonicalUrl: "https://mayankaggarwal-one.vercel.app/locations/london",
     h1: "Performance Marketing & Growth Specialist in London",
@@ -164,7 +164,7 @@ export const CITY_DATA = {
     region: "international",
     name: "San Francisco",
     fullName: "San Francisco & Silicon Valley, California, United States",
-    seoTitle: "B2B SaaS Growth & Performance Marketing in San Francisco",
+    seoTitle: "B2B SaaS Growth Marketing in San Francisco",
     metaDescription: "Paid social funnels, B2B lead generation, and generative AI ad creative testing for venture-backed startups across San Francisco and Silicon Valley.",
     canonicalUrl: "https://mayankaggarwal-one.vercel.app/locations/san-francisco",
     h1: "B2B Performance Marketing & Demand Gen in San Francisco",
@@ -196,7 +196,7 @@ export const CITY_DATA = {
     region: "international",
     name: "Sydney",
     fullName: "Sydney, New South Wales, Australia",
-    seoTitle: "Performance Marketing & Meta Ads Specialist in Sydney, Australia",
+    seoTitle: "Meta Ads & Growth Specialist in Sydney, Australia",
     metaDescription: "Data-driven Meta Ads management, Shopify CRO, and AI video ads for Australian DTC retailers and Sydney scale-ups. Direct growth partner.",
     canonicalUrl: "https://mayankaggarwal-one.vercel.app/locations/sydney",
     h1: "Performance Marketing & Meta Ads Specialist in Sydney",
@@ -212,7 +212,7 @@ export const CITY_DATA = {
     region: "international",
     name: "Toronto",
     fullName: "Toronto & Greater Toronto Area (GTA), Canada",
-    seoTitle: "Meta Ads & Digital Marketing Specialist in Toronto, Canada",
+    seoTitle: "Meta Ads & Growth Specialist in Toronto, Canada",
     metaDescription: "Performance marketing, Advantage+ shopping campaigns, and AI creative strategy for Canadian e-commerce brands and Toronto tech companies.",
     canonicalUrl: "https://mayankaggarwal-one.vercel.app/locations/toronto",
     h1: "Digital Marketing & Performance Marketer in Toronto",
@@ -254,7 +254,20 @@ export const CityLanding = () => {
       "@type": "PostalAddress",
       "addressLocality": cityInfo.name,
       "addressRegion": cityInfo.region === "india" ? "Delhi" : cityInfo.name,
-      "addressCountry": cityInfo.region === "india" ? "IN" : (cityInfo.name === "Dubai" || cityInfo.name === "Abu Dhabi" ? "AE" : cityInfo.name === "London" ? "GB" : "US")
+      "addressCountry":
+        cityInfo.region === "india"
+          ? "IN"
+          : currentCityKey === "dubai"
+          ? "AE"
+          : currentCityKey === "london"
+          ? "GB"
+          : currentCityKey === "sydney"
+          ? "AU"
+          : currentCityKey === "toronto"
+          ? "CA"
+          : currentCityKey === "singapore"
+          ? "SG"
+          : "US"
     },
     "areaServed": {
       "@type": "AdministrativeArea",
@@ -334,16 +347,7 @@ export const CityLanding = () => {
       <SeoHead
         title={cityInfo.seoTitle}
         description={cityInfo.metaDescription}
-        keywords={[
-          `${cityInfo.name} Digital Marketing`,
-          `${cityInfo.name} Meta Ads Specialist`,
-          `${cityInfo.name} Performance Marketing Agency`,
-          `${cityInfo.name} AI Video Commercials`,
-          `${cityInfo.name} Facebook Ads Consultant`,
-          'Mayank Aggarwal',
-          'Klikwise'
-        ]}
-        canonicalPath={`/locations/${city}`}
+        canonicalPath={`/locations/${currentCityKey}`}
         ogType="website"
         jsonLd={[localBusinessSchema, faqSchema]}
       />

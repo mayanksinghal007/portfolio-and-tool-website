@@ -68,6 +68,19 @@
         {
           "key": "Content-Type",
           "value": "text/csv; charset=utf-8"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(google.*\\.html|google.*\\.txt|zo4mu2ttgmxe\\..*|tVnkqW21I5IWprdsSvkoJLLde6zAnFD-VHlKmrIvIoU\\..*|pWqnvJRxhVJjtOdo3LRUv135V9Zlrvo8yI0XO8G8vHc\\.txt|10MtCl154U961mQNyVLU_cxYmyPz7sqMwxu5tpHmxvc\\.html)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     }

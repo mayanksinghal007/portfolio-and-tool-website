@@ -197,7 +197,7 @@ To avoid your feed looking like an unbroken continuous recording:
     slug: "ugc-scriptwriting-framework-that-converts",
     title: "The UGC Scriptwriting Framework That Generated ₹50L+ in Ad Sales",
     seoTitle: "UGC Scriptwriting Framework for Paid Video Ads",
-    metaDescription: "Copy the exact 5-part UGC video ad script framework that converts cold traffic on Instagram and TikTok. Hook, problem, discovery, demo, and frictionless CTA.",
+    metaDescription: "5-part UGC video ad script framework to convert cold traffic on Instagram Reels & TikTok: hook, problem, discovery, demo, and CTA.",
     category: "Content Strategy",
     tags: ["UGC", "Video Ads", "Copywriting", "Direct Response", "Creative Strategy"],
     date: "2026-09-12",

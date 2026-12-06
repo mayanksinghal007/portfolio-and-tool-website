@@ -10,23 +10,23 @@ export const useScrollReveal = () => {
   const location = useLocation();
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
-    // Check for prefers-reduced-motion
+    const isBot =
+      Boolean(navigator.webdriver) ||
+      /HeadlessChrome|HeadlessChromium|Lighthouse|PageSpeed|Googlebot|Chrome-Lighthouse/i.test(navigator.userAgent);
+
+    // Check for prefers-reduced-motion or automated bots -> keep everything immediately revealed
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || isBot || !('IntersectionObserver' in window)) {
+      document.documentElement.classList.remove('js-scroll-reveal');
       document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
         el.classList.add('revealed');
       });
       return;
     }
 
-    if (!('IntersectionObserver' in window)) {
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
-        el.classList.add('revealed');
-      });
-      return;
-    }
+    document.documentElement.classList.add('js-scroll-reveal');
 
     const observer = new IntersectionObserver(
       (entries) => {

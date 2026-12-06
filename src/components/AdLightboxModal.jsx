@@ -348,6 +348,9 @@ export const AdLightboxModal = ({ ad, isOpen, onClose }) => {
               {isDirectFile ? (
                 <video
                   src={ad.videoUrl}
+                  title={ad.title}
+                  aria-label={ad.title}
+                  poster={ad.thumbnail || '/videos/hero-poster.webp'}
                   controls
                   autoPlay
                   preload="metadata"

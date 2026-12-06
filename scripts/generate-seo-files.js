@@ -86,6 +86,7 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin/
+Disallow: /*BACKLINKS*.csv
 
 # Explicit permissions for search engines and generative AI answer crawlers
 User-agent: Googlebot
@@ -243,7 +244,7 @@ Mayank Aggarwal is a Digital Marketing & AI Specialist with 1 year of hands-on e
 - Portfolio Case Studies: ${siteUrl}/portfolio
 - Ads Showcase: ${siteUrl}/ads
 - Working Process: ${siteUrl}/process
-- Marketing & AI Blog (50 Playbooks): ${siteUrl}/blog
+- Marketing & AI Blog (${DEFAULT_BLOG_POSTS.length} Playbooks): ${siteUrl}/blog
 - Marketing Glossary: ${siteUrl}/glossary
 - Press & Authority Hub (20 Digital Profiles): ${siteUrl}/press
 - Contact & Inquiries: ${siteUrl}/contact

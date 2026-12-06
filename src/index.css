@@ -2304,13 +2304,17 @@ button {
 }
 
 /* ==========================================================================
-   SCROLL REVEAL (60FPS TRANSFORM & OPACITY ONLY)
+   SCROLL REVEAL (VISIBLE BY DEFAULT FOR CRAWLERS & SSR, PROGRESSIVE CLIENT ENHANCEMENT)
    ========================================================================== */
 .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js-scroll-reveal .reveal-on-scroll:not(.revealed) {
+  opacity: 0.92;
+  transform: translateY(10px);
 }
 
 .reveal-on-scroll.revealed {

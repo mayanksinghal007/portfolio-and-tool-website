@@ -271,12 +271,17 @@ export const BlogPost = () => {
     getFaqSchema(post.faqs),
   ].filter(Boolean);
 
+  const shortenAlt = (text = '') => {
+    const clean = String(text).replace(/\s+/g, ' ').trim();
+    if (clean.length <= 92) return clean;
+    return clean.slice(0, 88).replace(/\s+\S*$/, '').trim();
+  };
+
   return (
     <>
       <SeoHead
         title={post.seoTitle || post.title}
         description={post.metaDescription || post.summary}
-        keywords={post.tags}
         canonicalPath={`/blog/${post.slug}`}
         ogType="article"
         ogImage={post.coverImage}
@@ -379,7 +384,7 @@ export const BlogPost = () => {
                   gap: '6px',
                 }}
               >
-                <CheckCircle2 size={16} /> Executive Summary & Key Takeaways (AEO Direct Answer)
+                <CheckCircle2 size={16} /> Key Takeaways &amp; Executive Summary
               </div>
               <p style={{ margin: 0, fontSize: '1.02rem', color: 'var(--charcoal)', lineHeight: 1.65, fontWeight: 500 }}>
                 {post.summary}
@@ -402,7 +407,7 @@ export const BlogPost = () => {
             >
               <img
                 src={post.coverImage}
-                alt={post.title}
+                alt={shortenAlt(post.imageAlt || post.title)}
                 width="1200"
                 height="675"
                 fetchPriority="high"
@@ -475,7 +480,7 @@ export const BlogPost = () => {
               {post.tags && post.tags.length > 0 && (
                 <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center', margin: '24px 0 32px 0' }}>
                   <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--mutedtext)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                    Strategic Tags:
+                    Topics:
                   </span>
                   {post.tags.map((tag) => (
                     <span
@@ -512,7 +517,7 @@ export const BlogPost = () => {
                   }}
                 >
                   <div className="editorial-eyebrow brand" style={{ marginBottom: '8px' }}>
-                    Verified FAQ Section
+                    Frequently Asked Questions
                   </div>
                   <h3
                     style={{
@@ -611,7 +616,7 @@ export const BlogPost = () => {
                     <a
                       href="https://wa.me/919217756033"
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel="noopener noreferrer nofollow"
                       className="btn-primary"
                       style={{ padding: '8px 16px', fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
                     >
@@ -836,7 +841,7 @@ export const BlogPost = () => {
                       <Link to={`/blog/${rel.slug}`} style={{ display: 'block', aspectRatio: '16 / 9', overflow: 'hidden' }}>
                         <img
                           src={rel.coverImage}
-                          alt={rel.title}
+                          alt={shortenAlt(rel.imageAlt || rel.title)}
                           loading="lazy"
                           width="600"
                           height="338"
@@ -854,8 +859,12 @@ export const BlogPost = () => {
                         </h4>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem', color: 'var(--mutedtext)', marginTop: '12px', paddingTop: '10px', borderTop: '1px solid var(--border-color)' }}>
                           <span>{rel.readTime}</span>
-                          <Link to={`/blog/${rel.slug}`} style={{ color: 'var(--brand)', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                            Read <ArrowRight size={12} />
+                          <Link
+                            to={`/blog/${rel.slug}`}
+                            aria-label={`Read full guide: ${rel.title}`}
+                            style={{ color: 'var(--brand)', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                          >
+                            Read {rel.category} Guide <ArrowRight size={12} />
                           </Link>
                         </div>
                       </div>

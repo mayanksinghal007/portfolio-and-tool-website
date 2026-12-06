@@ -24,7 +24,7 @@ import { HERO_STATS, PORTFOLIO_NOTE } from '../config/site';
 import { SeoHead } from '../components/SeoHead';
 import { ToolsMarquee } from '../components/ToolsMarquee';
 
-import { getPersonSchema, getOrganizationSchema, getLocalBusinessSchema, getWebSiteSchema } from '../utils/seoSchemas';
+import { getPersonSchema, getOrganizationSchema, getLocalBusinessSchema, getWebSiteSchema, getVideoObjectSchema } from '../utils/seoSchemas';
 import { FEATURED_BLOG_POSTS } from '../data/featuredBlogs';
 import { MagneticButton } from '../components/Navbar';
 import { CinematicHero } from '../components/CinematicHero';
@@ -48,7 +48,15 @@ export const Home = () => {
     getOrganizationSchema(),
     getLocalBusinessSchema(),
     getWebSiteSchema(),
-  ];
+    getVideoObjectSchema({
+      name: 'Mayank Aggarwal — Performance Marketing & AI Video Showreel',
+      description: 'AI commercial video production, Meta Ads creative testing workflows, and short-form reel hooks by Mayank Aggarwal in Delhi, India.',
+      thumbnailUrl: '/videos/hero-poster.webp',
+      contentUrl: '/videos/hero-loop.mp4',
+      uploadDate: '2026-10-01',
+      duration: 'PT15S',
+    }),
+  ].filter(Boolean);
 
   const tickerKeywords = [
     'Meta Ads Strategy',
@@ -68,9 +76,8 @@ export const Home = () => {
   return (
     <>
       <SeoHead
-        title="Mayank Aggarwal | Digital Marketer & AI Video Creative Specialist in Delhi"
-        description="Meta Ads, AI video ads and email retention funnels for Indian D2C brands and startups. Delhi-based digital marketer with remote delivery worldwide."
-        keywords={tickerKeywords}
+        title="Mayank Aggarwal | Meta Ads & AI Video Specialist, Delhi"
+        description="Meta Ads, AI video ads and email retention funnels for Indian D2C brands and startups. Delhi-based digital marketer with remote delivery."
         canonicalPath="/"
         jsonLd={homeSchemas}
       />
@@ -143,7 +150,7 @@ export const Home = () => {
                 </ul>
               </div>
               <Link to="/services/performance-marketing" className="service-action-link" data-cursor="VIEW">
-                View Full Details <ArrowUpRight size={15} />
+                Performance Marketing Details <ArrowUpRight size={15} />
               </Link>
             </div>
 
@@ -171,7 +178,7 @@ export const Home = () => {
                 </ul>
               </div>
               <Link to="/services/social-media-management" className="service-action-link" data-cursor="VIEW">
-                View Full Details <ArrowUpRight size={15} />
+                Social Media Management Details <ArrowUpRight size={15} />
               </Link>
             </div>
 
@@ -199,7 +206,7 @@ export const Home = () => {
                 </ul>
               </div>
               <Link to="/services/ai-video-creation" className="service-action-link" style={{ color: 'var(--accent-amber)', position: 'relative', zIndex: 1 }} data-cursor="VIEW">
-                View Full Details <ArrowUpRight size={15} />
+                AI Video &amp; Filmmaking Details <ArrowUpRight size={15} />
               </Link>
             </div>
           </div>
@@ -740,7 +747,7 @@ export const Home = () => {
               <h2 className="display-title section-title">LATEST FROM THE BLOG.</h2>
             </div>
             <Link to="/blog" className="btn-secondary" style={{ padding: '10px 22px' }}>
-              Explore All 50 Playbooks <ArrowRight size={15} />
+              Explore All {(blogPosts && blogPosts.length) || 156} Playbooks <ArrowRight size={15} />
             </Link>
           </div>
 
@@ -841,6 +848,7 @@ export const Home = () => {
                   </p>
                   <Link
                     to={`/blog/${post.slug}`}
+                    aria-label={`Read guide: ${post.title}`}
                     style={{
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -851,7 +859,7 @@ export const Home = () => {
                       textDecoration: 'none',
                     }}
                   >
-                    Read Guide <ArrowRight size={14} />
+                    Read {post.category} Guide <ArrowRight size={14} />
                   </Link>
                 </div>
               </article>

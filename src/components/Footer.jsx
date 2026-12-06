@@ -161,7 +161,7 @@ export const Footer = () => {
               <li><Link to="/services" className="footer-nav-link">All Services</Link></li>
               <li><Link to="/portfolio" className="footer-nav-link">Portfolio & Case Studies</Link></li>
               <li><Link to="/ads" className="footer-nav-link">Ads & Creative Work</Link></li>
-              <li><Link to="/blog" className="footer-nav-link">50 Growth Guides & Blog</Link></li>
+              <li><Link to="/blog" className="footer-nav-link">156+ Growth Guides &amp; Blog</Link></li>
               <li><Link to="/glossary" className="footer-nav-link">Marketing Glossary</Link></li>
               <li><Link to="/press" className="footer-nav-link">Press & Authority Hub</Link></li>
             </ul>

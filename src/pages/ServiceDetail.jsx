@@ -146,7 +146,7 @@ export const ServiceDetail = () => {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
               <span style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700, color: 'var(--brand)', fontFamily: 'var(--font-mono)' }}>
-                Direct Summary / Answer
+                Service Overview &amp; Key Answers
               </span>
               <span style={{ fontSize: '0.8rem', color: 'var(--mutedtext)', fontFamily: 'var(--font-mono)' }}>
                 Last updated: {service.lastUpdated || 'October 2026'}
