@@ -76,7 +76,7 @@ export const Home = () => {
   return (
     <>
       <SeoHead
-        title="Mayank Aggarwal | Meta Ads & AI Video Specialist, Delhi"
+        title="Mayank Aggarwal | Meta Ads & AI Video, Delhi"
         description="Meta Ads, AI video ads and email retention funnels for Indian D2C brands and startups. Delhi-based digital marketer with remote delivery."
         canonicalPath="/"
         jsonLd={homeSchemas}

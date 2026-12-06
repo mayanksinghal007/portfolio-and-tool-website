@@ -77,7 +77,7 @@ export const SeoHead = ({
     while (htmlLen(trimmed) > 58 && trimmed.includes(' ')) {
       trimmed = trimmed.replace(/\s+\S*$/, '').trim();
     }
-    displayTitle = trimmed;
+    displayTitle = trimmed.replace(/[,:|\-–—&]+$/, '').trim();
   }
 
   // Professional Meta Description: clean, complete summary <= 155 rendered chars
