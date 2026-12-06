@@ -3,6 +3,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": false,
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/(.*)",
@@ -136,12 +137,6 @@
       "source": "/blog/meta-ads-targeting-broad-vs-lookalikes-retargeting",
       "destination": "/blog/meta-ads-custom-audiences-lookalike-strategy",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/((?!api/|.*\\..*).*)",
-      "destination": "/index.html"
     }
   ]
 }
